@@ -208,3 +208,7 @@ fi
 
 # opencode
 export PATH=/home/toki/.opencode/bin:$PATH
+
+if [[ "$(hostname)" == "sanshoku" ]]; then
+  export PATH=/home/toki/dev/work/zig-x86_64-linux-0.17.0:$PATH
+fi
