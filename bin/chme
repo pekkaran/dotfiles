@@ -15,6 +15,13 @@ if [ "$1" == "/" ]; then
   exit
 fi
 
+# Reject trailing slashes so a top-level symlink to a directory isn't followed.
+if [[ "$1" == */ ]]; then
+  echo "Error: path must not have a trailing slash" >&2
+  exit 1
+fi
+
 ME=$(whoami)
+# -R defaults to -P (does not follow or dereference symlinks).
 sudo chown -R $ME "$1"
 sudo chgrp -R $ME "$1"
